@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Safety & Policies - FoodShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // Inject Supabase config with your actual credentials
+        window.__APP_CONFIG__ = {
+            SUPABASE_URL: 'https://pcjjyyfabhkbrxsfnteu.supabase.co',
+            SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjamp5eWZhYmhrYnJ4c2ZudGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYwMTY5NjgsImV4cCI6MjA3MTU5Mjk2OH0.v-3QAd5o-6o7vCSktXvLGF5lPKmXnXipH0wQ1ubqF9k'
+        };
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="dashboard.html" class="text-2xl font-bold text-green-600">🍽️ FoodShare</a>
+                </div>
+
+                <!-- Back Button -->
+                <div>
+                    <a href="dashboard.html" class="text-gray-600 hover:text-gray-900">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900">Food Safety & Policies</h1>
+            <p class="mt-2 text-gray-600">Important guidelines for safe food sharing</p>
+        </div>
+
+        <!-- Food Safety Tips -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Food Safety Tips</h2>
+            
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-sm">1</span>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-md font-medium text-gray-900">Temperature Control</h3>
+                        <p class="text-sm text-gray-600">Keep hot foods hot (above 140°F/60°C) and cold foods cold (below 40°F/4°C). Don't leave perishable food at room temperature for more than 2 hours.</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-sm">2</span>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-md font-medium text-gray-900">Proper Storage</h3>
+                        <p class="text-sm text-gray-600">Store food in clean, sealed containers. Keep raw meat, poultry, and seafood separate from ready-to-eat foods.</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-sm">3</span>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-md font-medium text-gray-900">Hand Hygiene</h3>
+                        <p class="text-sm text-gray-600">Wash hands thoroughly with soap and water for at least 20 seconds before handling food.</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-sm">4</span>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-md font-medium text-gray-900">Transportation</h3>
+                        <p class="text-sm text-gray-600">Use insulated bags or coolers with ice packs for transporting perishable foods. Minimize transit time.</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-sm">5</span>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-md font-medium text-gray-900">Reheating</h3>
+                        <p class="text-sm text-gray-600">Reheat leftovers to at least 165°F (74°C). When in doubt, throw it out.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Allergen Disclosure -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Allergen Disclosure</h2>
+            
+            <div class="space-y-4">
+                <p class="text-sm text-gray-600">
+                    Food donors are required to disclose all potential allergens in their food listings. Common allergens include:
+                </p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Peanuts</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Tree Nuts</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Milk</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Eggs</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Fish</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Shellfish</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Wheat</span>
+                    </div>
+                    <div class="bg-yellow-50 p-3 rounded-md text-center">
+                        <span class="text-yellow-700 font-medium">Soy</span>
+                    </div>
+                </div>
+                
+                <div class="bg-red-50 p-4 rounded-md">
+                    <p class="text-sm text-red-700">
+                        <strong>Important:</strong> While we require allergen disclosure, FoodShare cannot guarantee that food is free from allergens. Individuals with severe allergies should exercise caution when accepting food.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legal Notes -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Legal Notes</h2>
+            
+            <div class="space-y-4">
+                <p class="text-sm text-gray-600">
+                    FoodShare operates under the Good Samaritan Food Donation Act, which provides liability protection for food donors who donate food in good faith.
+                </p>
+                
+                <p class="text-sm text-gray-600">
+                    By using FoodShare, donors agree that:
+                </p>
+                
+                <ul class="list-disc pl-5 text-sm text-gray-600 space-y-2">
+                    <li>They are donating food that is safe for consumption</li>
+                    <li>They have properly stored and handled the food</li>
+                    <li>They have accurately described the food and disclosed allergens</li>
+                    <li>They understand that FoodShare is not responsible for the quality or safety of donated food</li>
+                </ul>
+                
+                <p class="text-sm text-gray-600">
+                    By using FoodShare, receivers agree that:
+                </p>
+                
+                <ul class="list-disc pl-5 text-sm text-gray-600 space-y-2">
+                    <li>They accept food at their own risk</li>
+                    <li>They will properly handle and store food after receiving it</li>
+                    <li>They will not hold FoodShare liable for any issues arising from consumed food</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Privacy & Terms -->
+        <section class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Privacy & Terms</h2>
+            
+            <div class="space-y-4">
+                <h3 class="text-md font-medium text-gray-900">Privacy Policy</h3>
+                <p class="text-sm text-gray-600">
+                    FoodShare collects personal information including name, contact details, location, and food preferences. This information is used to facilitate food sharing and improve our service. We do not sell your data to third parties.
+                </p>
+                
+                <h3 class="text-md font-medium text-gray-900">Data Security</h3>
+                <p class="text-sm text-gray-600">
+                    We implement appropriate security measures to protect your personal information. However, no internet transmission is completely secure, and we cannot guarantee the security of information transmitted through our platform.
+                </p>
+                
+                <h3 class="text-md font-medium text-gray-900">Terms of Service</h3>
+                <p class="text-sm text-gray-600">
+                    By using FoodShare, you agree to these terms and policies. FoodShare reserves the right to suspend or terminate accounts that violate our community guidelines or terms of service.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">Contact Information</h2>
+            
+            <div class="space-y-4">
+                <p class="text-sm text-gray-600">
+                    If you have questions about our policies or need to report an issue, please contact us:
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Email</p>
+                            <p class="text-sm text-gray-600">support@foodshare-app.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-medium text-gray-900">Phone</p>
+                            <p class="text-sm text-gray-600">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-4 border-t border-gray-200">
+                    <p class="text-sm text-gray-500 text-center">
+                        © 2023 FoodShare. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="text-sm text-gray-500">
+                    © 2023 FoodShare. All rights reserved.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="policy.html" class="text-sm text-gray-500 hover:text-gray-900">Food Safety & Policies</a>
+                    <a href="#" class="text-sm text-gray-500 hover:text-gray-900">About Us</a>
+                    <a href="#" class="text-sm text-gray-500 hover:text-gray-900">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

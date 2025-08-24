@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare - Connect Through Food</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // Inject Supabase config with your actual credentials
+        window.__APP_CONFIG__ = {
+            SUPABASE_URL: 'https://pcjjyyfabhkbrxsfnteu.supabase.co',
+            SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjamp5eWZhYmhrYnJ4c2ZudGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYwMTY5NjgsImV4cCI6MjA3MTU5Mjk2OH0.v-3QAd5o-6o7vCSktXvLGF5lPKmXnXipH0wQ1ubqF9k'
+        };
+    </script>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Header -->
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-green-600 mb-2">🍽️ FoodShare</h1>
+                <p class="text-gray-600">Connect through food, reduce waste, help others</p>
+            </div>
+
+            <!-- Auth Forms Container -->
+            <div class="bg-white rounded-lg shadow-xl p-8">
+                <!-- Tab Navigation -->
+                <div class="flex mb-6">
+                    <button id="signin-tab" class="flex-1 py-2 px-4 text-center border-b-2 border-green-500 text-green-600 font-medium">
+                        Sign In
+                    </button>
+                    <button id="signup-tab" class="flex-1 py-2 px-4 text-center border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Sign In Form -->
+                <form id="signin-form" class="space-y-4">
+                    <div>
+                        <label for="signin-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="signin-email" required 
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div>
+                        <label for="signin-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="signin-password" required 
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div id="signin-error" class="hidden text-red-600 text-sm"></div>
+                    <button type="submit" 
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Sign In
+                    </button>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="signup-form" class="hidden space-y-4">
+                    <div>
+                        <label for="signup-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="signup-email" required 
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div>
+                        <label for="signup-password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <input type="password" id="signup-password" required minlength="6"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div>
+                        <label for="signup-fullname" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="signup-fullname" required 
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div>
+                        <label for="signup-phone" class="block text-sm font-medium text-gray-700">Phone (optional)</label>
+                        <input type="tel" id="signup-phone" 
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    <div id="signup-error" class="hidden text-red-600 text-sm"></div>
+                    <button type="submit" 
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <p class="text-center text-gray-500 text-sm">
+                By signing up, you agree to our terms and privacy policy
+            </p>
+        </div>
+    </div>
+
+    <!-- Role Selection Modal -->
+    <div id="role-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Choose Your Role</h3>
+                <p class="text-sm text-gray-500 mb-6">How would you like to use FoodShare?</p>
+                
+                <div class="space-y-3">
+                    <button id="role-donor" class="w-full p-3 text-left border rounded-lg hover:bg-green-50 hover:border-green-300 transition-colors">
+                        <div class="font-medium text-green-700">🍕 Food Donor</div>
+                        <div class="text-sm text-gray-600">Share excess food with those in need</div>
+                    </button>
+                    
+                    <button id="role-receiver" class="w-full p-3 text-left border rounded-lg hover:bg-blue-50 hover:border-blue-300 transition-colors">
+                        <div class="font-medium text-blue-700">🍽️ Food Receiver</div>
+                        <div class="text-sm text-gray-600">Find and claim available food nearby</div>
+                    </button>
+                    
+                    <button id="role-volunteer" class="w-full p-3 text-left border rounded-lg hover:bg-purple-50 hover:border-purple-300 transition-colors">
+                        <div class="font-medium text-purple-700">🚚 Volunteer</div>
+                        <div class="text-sm text-gray-600">Help deliver food between donors and receivers</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html> 

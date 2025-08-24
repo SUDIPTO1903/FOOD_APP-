@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Tasks - FoodShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // Inject Supabase config with your actual credentials
+        window.__APP_CONFIG__ = {
+            SUPABASE_URL: 'https://pcjjyyfabhkbrxsfnteu.supabase.co',
+            SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjamp5eWZhYmhrYnJ4c2ZudGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYwMTY5NjgsImV4cCI6MjA3MTU5Mjk2OH0.v-3QAd5o-6o7vCSktXvLGF5lPKmXnXipH0wQ1ubqF9k'
+        };
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="dashboard.html" class="text-2xl font-bold text-green-600">🍽️ FoodShare</a>
+                </div>
+
+                <!-- Back Button -->
+                <div>
+                    <a href="dashboard.html" class="text-gray-600 hover:text-gray-900">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">Volunteer Tasks</h1>
+            <p class="mt-2 text-gray-600">Help deliver food to those in need</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mb-6">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-8">
+                    <button id="available-tab" 
+                            class="border-b-2 border-blue-500 text-blue-600 py-2 px-1 text-sm font-medium">
+                        Available Tasks
+                    </button>
+                    <button id="my-tasks-tab" 
+                            class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-2 px-1 text-sm font-medium">
+                        My Tasks
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Available Tasks Section -->
+        <div id="available-tasks-section" class="space-y-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-lg font-medium text-gray-900 mb-4">Available Delivery Tasks</h2>
+                
+                <div id="available-tasks-list" class="space-y-4">
+                    <!-- Loading state -->
+                    <div id="available-loading" class="text-center py-8">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                        <p class="mt-2 text-gray-500">Loading available tasks...</p>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div id="available-empty" class="hidden text-center py-8">
+                        <p class="text-gray-500 mb-4">No delivery tasks available at the moment</p>
+                        <p class="text-sm text-gray-400">Check back later for new opportunities!</p>
+                    </div>
+
+                    <!-- Tasks will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tasks Section -->
+        <div id="my-tasks-section" class="hidden space-y-6">
+            <div class="bg-white rounded-lg shadow p-6">
+                <h2 class="text-lg font-medium text-gray-900 mb-4">My Assigned Tasks</h2>
+                
+                <div id="my-tasks-list" class="space-y-4">
+                    <!-- Loading state -->
+                    <div id="my-tasks-loading" class="text-center py-8">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                        <p class="mt-2 text-gray-500">Loading your tasks...</p>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div id="my-tasks-empty" class="hidden text-center py-8">
+                        <p class="text-gray-500 mb-4">No tasks assigned yet</p>
+                        <p class="text-sm text-gray-400">Take on a delivery task to get started!</p>
+                    </div>
+
+                    <!-- Tasks will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Messages -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 hidden">
+        <div id="toast-content" class="px-4 py-3 rounded-md shadow-lg"></div>
+    </div>
+
+    <script type="module" src="deliveries.js"></script>
+    <script type="module" src="tasks-app.js"></script>
+</body>
+</html> 

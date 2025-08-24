@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Dashboard - FoodShare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Inject Supabase config with your actual credentials
+        window.__APP_CONFIG__ = {
+            SUPABASE_URL: 'https://pcjjyyfabhkbrxsfnteu.supabase.co',
+            SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjamp5eWZhYmhrYnJ4c2ZudGV1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYwMTY5NjgsImV4cCI6MjA3MTU5Mjk2OH0.v-3QAd5o-6o7vCSktXvLGF5lPKmXnXipH0wQ1ubqF9k'
+        };
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="dashboard.html" class="text-2xl font-bold text-green-600">🍽️ FoodShare</a>
+                </div>
+
+                <!-- Back Button -->
+                <div>
+                    <a href="dashboard.html" class="text-gray-600 hover:text-gray-900">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-6">
+            <h1 class="text-3xl font-bold text-gray-900">Impact Dashboard</h1>
+            <p class="mt-2 text-gray-600">Track the positive impact of food sharing in your community</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Meals Delivered -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-green-600 text-lg">🍽️</span>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">Meals Delivered</p>
+                        <p class="text-2xl font-bold text-gray-900" id="meals-delivered">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Food Saved -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <span class="text-blue-600 text-lg">🌱</span>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">Food Saved (kg)</p>
+                        <p class="text-2xl font-bold text-gray-900" id="food-saved">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CO₂ Avoided -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <span class="text-purple-600 text-lg">🌍</span>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-500">CO₂e Avoided (kg)</p>
+                        <p class="text-2xl font-bold text-gray-900" id="co2-avoided">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Meals per Day Chart -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">Meals Delivered per Day</h3>
+                    <span class="text-sm text-gray-500">Last 30 days</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="meals-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Status Distribution Chart -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-medium text-gray-900">Listing Status Distribution</h3>
+                    <span class="text-sm text-gray-500">Current</span>
+                </div>
+                <div class="h-64">
+                    <canvas id="status-chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Export Section -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-medium text-gray-900">Export Data</h3>
+                    <p class="text-sm text-gray-500">Download CSV reports for the last 30 days</p>
+                </div>
+                <button id="export-csv-btn" 
+                        class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">
+                    📊 Export CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-lg shadow p-6 mt-8">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Recent Activity</h3>
+            <div id="recent-activity" class="space-y-3">
+                <!-- Loading state -->
+                <div id="activity-loading" class="text-center py-8">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto"></div>
+                    <p class="mt-2 text-gray-500">Loading recent activity...</p>
+                </div>
+
+                <!-- Empty state -->
+                <div id="activity-empty" class="hidden text-center py-8">
+                    <p class="text-gray-500">No recent activity</p>
+                </div>
+
+                <!-- Activity will be populated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Messages -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 hidden">
+        <div id="toast-content" class="px-4 py-3 rounded-md shadow-lg"></div>
+    </div>
+
+    <script type="module" src="metrics.js"></script>
+    <script type="module" src="admin-app.js"></script>
+</body>
+</html> 
